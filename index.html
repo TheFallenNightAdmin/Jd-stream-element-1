@@ -21,7 +21,7 @@
     width: 220px;
     height: 280px;
     padding: 16px 14px;
-    background: rgba(10, 0, 0, 0.9);
+    background: rgba(8, 0, 20, 0.88);
     border: 1px solid #ff1a1a;
     border-top: 2px solid #ff4d4d;
     display: flex;
@@ -30,7 +30,6 @@
     align-items: center;
     text-align: center;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-    box-shadow: 0 0 18px rgba(255, 0, 0, 0.25) inset;
   }
 
   .panel::before {
@@ -38,14 +37,13 @@
     position: absolute;
     top: -1px; left: 0; right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #ff1a1a 20%, #ff5c5c 50%, #ff1a1a 80%, transparent);
+    background: linear-gradient(90deg, transparent, #ff4d4d 20%, #ff5c5c  50%, #ff4d4d 80%, transparent);
   }
 
   .discord-icon {
     width: 36px;
     height: 36px;
-    fill: #ff2a2a;
-    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.6));
+    fill: #c966ff;
   }
 
   .header-label {
@@ -55,7 +53,6 @@
     letter-spacing: 0.2em;
     color: #ff3333;
     text-transform: uppercase;
-    text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
   }
 
   .divider {
@@ -76,7 +73,6 @@
     font-size: 22px;
     font-weight: 900;
     color: #ffffff;
-    text-shadow: 0 0 8px rgba(255, 30, 30, 0.6);
   }
 
   .count-label {
@@ -98,7 +94,7 @@
   }
 
   @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 6px #ff1a1a; }
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px #7b2fff; }
     50%       { opacity: 0.3; box-shadow: none; }
   }
 
@@ -121,11 +117,10 @@
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 0.1em;
-    border: 1px solid rgba(255, 26, 26, 0.7);
+    border: 1px solid rgba(180, 79, 255, 0.7);
     padding: 4px 10px;
-    background: rgba(255, 0, 0, 0.15);
+    background: rgba(123, 47, 255, 0.2);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
-    text-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
   }
 
   .corner-dot {
@@ -152,7 +147,7 @@
 
   <div class="member-count">
     <span class="count-number" id="memberCount">...</span>
-    <span class="count-label"><div class="live-dot"></div> members</span>
+    <span class="count-label"><div class="live-dot"></div> online</span>
   </div>
 
   <div class="divider"></div>
@@ -170,7 +165,7 @@
     try {
       const res = await fetch('/api/discord');
       const data = await res.json();
-      document.getElementById('memberCount').textContent = data.members.toLocaleString();
+      document.getElementById('memberCount').textContent = data.online.toLocaleString();
     } catch (e) {
       document.getElementById('memberCount').textContent = '--';
     }
